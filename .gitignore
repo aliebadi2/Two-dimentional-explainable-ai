@@ -1,0 +1,28 @@
+# Secrets
+.env
+*.env
+
+# Environments / caches
+.venv/
+venv/
+venv*/
+__pycache__/
+*.py[cod]
+
+# Private data and artifacts
+data/*
+!data/README.md
+artifacts/*
+results/*
+!**/results/README.md
+*.npz
+*.pt
+*.pth
+*.csv
+*.parquet
+*.docx
+*.pdf
+
+# Generated figures
+figures/*
+!figures/README.md

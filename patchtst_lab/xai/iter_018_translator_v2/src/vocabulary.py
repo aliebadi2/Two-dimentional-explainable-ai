@@ -1,0 +1,222 @@
+"""Complete channel vocabulary for the translator (42 entries)."""
+from __future__ import annotations
+
+CHANNELS = {
+    "s_sent": ("same-day news sentiment", "sentiment",
+               "the average tone of financial-news headlines compiled that morning"),
+    "s_ma5": ("5-day sentiment average", "sentiment",
+              "the smoothed news tone over the past trading week"),
+    "s_ma20": ("20-day sentiment average", "sentiment",
+               "the smoothed news tone over the past month"),
+    "s_std20": ("sentiment volatility", "sentiment",
+                "how unstable the news tone has been over the past month"),
+    "s_surprise": ("sentiment surprise", "sentiment",
+                   "how much today's tone differs from its recent norm"),
+    "s_z20": ("sentiment z-score", "sentiment",
+              "how unusual today's news tone is versus the past month"),
+    "s_ma5_ma20": ("sentiment crossover", "sentiment",
+                   "whether short-term news tone is above or below its monthly norm"),
+    "s_std20_chg5": ("sentiment volatility change", "sentiment",
+                     "how much the news tone's stability shifted this week"),
+    "s_articles_log": ("article volume", "sentiment",
+                       "the log number of news articles published"),
+    "s_parsed_log": ("parsed article volume", "sentiment",
+                     "the log number of articles that could be parsed"),
+    "s_parsed_ratio": ("parsed fraction", "sentiment",
+                       "the share of articles that could be parsed"),
+    "s_articles_chg5": ("article volume change", "sentiment",
+                        "how much news coverage grew this week"),
+    "p_mom5": ("5-day price momentum", "momentum",
+               "the index return over the past week"),
+    "p_mom20": ("20-day price momentum", "momentum",
+                "the index return over the past month"),
+    "p_mom60": ("60-day price momentum", "momentum",
+                "the index return over the past quarter"),
+    "p_rsi14": ("14-day RSI", "momentum",
+                "a 0-100 gauge of whether the index is overbought or oversold"),
+    "p_macd_hist": ("MACD histogram", "momentum",
+                    "the gap between short and medium price momentum"),
+    "p_vol10": ("10-day volatility", "volatility",
+                "how large daily index swings have been over two weeks"),
+    "p_vol20": ("20-day volatility", "volatility",
+                "how large daily index swings have been over a month"),
+    "p_z20": ("20-day z-score", "volatility",
+              "how far the index sits from its one-month average"),
+    "p_dd252": ("one-year drawdown", "volatility",
+                "how far the index is below its 52-week peak"),
+    "p_ret1": ("yesterday's return", "momentum",
+               "the index return on the previous trading day"),
+    "p_ret2": ("return two days ago", "momentum",
+               "the index return two trading days back"),
+    "p_ret3": ("return three days ago", "momentum",
+               "the index return three trading days back"),
+    "p_ret4": ("return four days ago", "momentum",
+               "the index return four trading days back"),
+    "p_ret5": ("return five days ago", "momentum",
+               "the index return five trading days back"),
+    "p_ret10": ("10-day lagged return", "momentum",
+                "the index return from ten trading days back"),
+    "p_ret20": ("20-day lagged return", "momentum",
+                "the index return from a month ago"),
+    "p_mom10": ("10-day price momentum", "momentum",
+                "the index return over the past two weeks"),
+    "p_vol5": ("5-day volatility", "volatility",
+               "how large daily swings have been this week"),
+    "p_vol60": ("60-day volatility", "volatility",
+                "how large daily swings have been this quarter"),
+    "p_vol_ratio": ("volatility ratio", "volatility",
+                    "short-term versus long-term volatility"),
+    "p_bb_width": ("Bollinger band width", "volatility",
+                   "the width of the recent trading range"),
+    "p_up_frac20": ("20-day up-day fraction", "momentum",
+                    "the share of up days over the past month"),
+    "p_skew20": ("20-day return skew", "volatility",
+                 "whether recent moves are skewed to large gains or losses"),
+    "p_kurt20": ("20-day return kurtosis", "volatility",
+                 "how fat-tailed recent daily moves are"),
+    "p_max_ret20": ("best day in a month", "volatility",
+                    "the largest single-day gain in the past month"),
+    "p_min_ret20": ("worst day in a month", "volatility",
+                    "the largest single-day loss in the past month"),
+    "p_autocorr60": ("60-day autocorrelation", "momentum",
+                     "whether daily returns have been trending or mean-reverting"),
+    "p_trend_r2_20": ("20-day trend strength", "momentum",
+                      "how cleanly the index has trended over the past month"),
+    "p_rsi2": ("2-day RSI", "momentum",
+               "a very short overbought/oversold gauge"),
+    "r_usd_chg1": ("USD change", "FX",
+                   "the one-day move of the rial against the dollar"),
+    "r_usd_chg20": ("USD 20-day change", "FX",
+                    "the dollar move over the past month"),
+    "r_usd_z252": ("USD yearly z-score", "FX",
+                   "how unusual the exchange rate is versus the past year"),
+    "r_sekee_chg1": ("gold coin change", "FX",
+                     "the one-day move of the gold coin price"),
+    "r_sekee_chg20": ("gold coin 20-day change", "FX",
+                      "the gold coin move over the past month"),
+    "r_gold18_chg1": ("gold change", "FX",
+                      "the one-day move of gold"),
+    "r_gold18_chg20": ("gold 20-day change", "FX",
+                       "the gold move over the past month"),
+    "usd_chg5": ("USD 5-day change", "FX", "the dollar move this week"),
+    "usd_chg10": ("USD 10-day change", "FX", "the dollar move over two weeks"),
+    "usd_chg60": ("USD 60-day change", "FX", "the dollar move this quarter"),
+    "usd_vol20": ("USD volatility", "FX",
+                  "how unstable the exchange rate has been"),
+    "sek_chg5": ("gold coin 5-day change", "FX", "the gold coin move this week"),
+    "sek_chg10": ("gold coin 10-day change", "FX",
+                  "the gold coin move over two weeks"),
+    "sek_chg60": ("gold coin 60-day change", "FX",
+                  "the gold coin move this quarter"),
+    "sek_vol20": ("gold coin volatility", "FX",
+                  "how unstable the gold coin price has been"),
+    "gold_chg5": ("gold 5-day change", "FX", "the gold move this week"),
+    "gold_chg10": ("gold 10-day change", "FX", "the gold move over two weeks"),
+    "gold_chg60": ("gold 60-day change", "FX", "the gold move this quarter"),
+    "gold_vol20": ("gold volatility", "FX", "how unstable gold has been"),
+    "fx_gold_div20": ("FX-gold divergence", "FX",
+                      "whether gold and the exchange rate have moved together"),
+    "prem_chg5": ("premium 5-day change", "FX",
+                  "how the exchange-rate premium moved this week"),
+    "prem_chg20": ("premium 20-day change", "FX",
+                   "how the premium moved this month"),
+    "cs_n": ("number of traded stocks", "market breadth",
+             "how many stocks actually traded"),
+    "cs_ret_mean": ("average stock return", "market breadth",
+                    "the mean return across stocks"),
+    "cs_ret_median": ("median stock return", "market breadth",
+                      "the typical stock's return"),
+    "cs_pos_frac": ("fraction of stocks up", "market breadth",
+                    "the share of stocks that closed higher"),
+    "cs_disp": ("return dispersion", "market breadth",
+                "how spread out stock returns were"),
+    "cs_lim_up": ("limit-up fraction", "market breadth",
+                  "the share of stocks hitting the daily upper price limit"),
+    "cs_lim_dn": ("limit-down fraction", "market breadth",
+                  "the share of stocks hitting the daily lower price limit"),
+    "cs_tov_z20": ("turnover z-score", "market breadth",
+                   "trading activity versus its recent norm"),
+    "cs_tov_chg5": ("turnover change", "market breadth",
+                    "how much trading activity moved this week"),
+    "cs_amihud_log": ("illiquidity", "market breadth",
+                      "how much price moves per unit of traded value"),
+    "cs_spread": ("10-90 return spread", "market breadth",
+                  "the gap between the best and worst deciles of stocks"),
+    "cs_ew_minus_med": ("equal-weight minus median", "market breadth",
+                        "whether small caps are leading or lagging the typical stock"),
+    "cs_pos_ma5": ("5-day breadth average", "market breadth",
+                   "the smoothed share of up stocks over the week"),
+    "cs_pos_ma20": ("20-day breadth average", "market breadth",
+                    "the smoothed share of up stocks over the month"),
+    "cs_disp_ma5": ("5-day dispersion average", "market breadth",
+                    "the smoothed spread of stock returns over the week"),
+    "cs_tov_z60": ("60-day turnover z-score", "market breadth",
+                   "trading activity versus its quarterly norm"),
+    "cs_pos_ma20_chg": ("breadth trend", "market breadth",
+                        "whether the share of up stocks is rising or falling"),
+    "ix_ret_mean": ("average index return", "cross-index",
+                    "the mean return across local market indices"),
+    "ix_ret_median": ("median index return", "cross-index",
+                      "the typical index's return"),
+    "ix_disp": ("index dispersion", "cross-index",
+                "how spread out the local indices' returns were"),
+    "ix_pos_frac": ("fraction of indices up", "cross-index",
+                    "the share of local indices that closed higher"),
+    "ix_mom5_mean": ("average index momentum", "cross-index",
+                     "the mean 5-day return across local indices"),
+    "ix_mom5_disp": ("index momentum spread", "cross-index",
+                     "how differently local indices have moved this week"),
+    "ix_spread": ("index 10-90 spread", "cross-index",
+                  "the gap between the best and worst performing local indices"),
+    "ix_disp_ma5": ("5-day index dispersion", "cross-index",
+                    "the smoothed spread of index returns over the week"),
+    "ix_pos_ma5": ("5-day index breadth", "cross-index",
+                   "the smoothed share of up indices over the week"),
+    "ix_avg_corr60": ("index correlation", "cross-index",
+                      "how tightly the local indices have moved together"),
+}
+
+FAMILY_FALLBACK = "the series"
+
+FAMILY_PHRASE = {
+    "market breadth": "market breadth (how the average stock, not the index, behaved)",
+    "cross-index": "cross-index behaviour (how the other local indices behaved)",
+    "sentiment": "news sentiment",
+    "momentum": "index momentum",
+    "volatility": "index volatility",
+    "FX": "currency and gold",
+}
+
+
+def band_phrase(band: int) -> str:
+    if band == 0:
+        return "the overall level of the series (its average, not any rhythm)"
+    period = 32.0 / band
+    if period >= 24:
+        return f"a very slow drift, month-scale (about a {period:.0f}-day cycle)"
+    if period >= 12:
+        return f"a slow multi-week rhythm (about a {period:.0f}-day cycle)"
+    if period >= 7:
+        return f"a weekly-scale rhythm (about a {period:.0f}-day cycle)"
+    if period >= 4:
+        return f"a fast multi-day rhythm (about a {period:.1f}-day cycle)"
+    return f"a very fast alternation, nearly day-to-day (about a {period:.1f}-day cycle)"
+
+
+def band_short(band: int) -> str:
+    if band == 0:
+        return "the overall level"
+    period = 32.0 / band
+    if period >= 24:
+        return "the month-scale drift"
+    if period >= 12:
+        return "the multi-week rhythm"
+    if period >= 7:
+        return "the weekly-scale rhythm"
+    if period >= 4:
+        return "the multi-day rhythm"
+    return "the day-to-day alternation"
+
+
+BANNED_PHRASES = ["caused", "causes", "drove the market", "because of",
+                  "the reason the market", "impact on the market"]
